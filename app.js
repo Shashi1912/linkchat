@@ -2722,6 +2722,18 @@
     };
     bar.append(replyBtn);
 
+    if (window.WhatsAppBridge && textSnippet) {
+      var waBtn = el('button', 'btn-react-reply', '💬');
+      waBtn.type = 'button';
+      waBtn.title = 'Send this message on WhatsApp';
+      waBtn.setAttribute('aria-label', 'Send on WhatsApp');
+      waBtn.onclick = function (e) {
+        e.stopPropagation();
+        window.WhatsAppBridge.sendText(textSnippet, authorName);
+      };
+      bar.append(waBtn);
+    }
+
     return bar;
   }
 

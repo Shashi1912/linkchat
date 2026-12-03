@@ -10,5 +10,4 @@ window.LINKCHAT_CONFIG = {
   DEFAULT_ROOM_ID: 'general',
   DEFAULT_ROOM_NAME: 'General Chat',
   ENABLE_PRIVATE_ROOMS: true,   // set to false to hide room creation/joining
-  WHATSAPP_BUSINESS_NUMBER: '', // optional: Meta WhatsApp Business digits (e.g. '15551234567') for 1-tap opt-in
 };
