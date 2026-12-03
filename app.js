@@ -125,7 +125,7 @@
     qrRoomName: $('qr-room-name'), qrRoomId: $('qr-room-id'), qrCopyBtn: $('qr-copy-btn'), qrCloseBtn: $('qr-close-btn'),
     // Mesh Network & Arena
     meshBtn: $('mesh-btn'),
-    menuMeshBtn: $('menu-mesh-btn'), menuArenaBtn: $('menu-arena-btn'),
+    menuMeshBtn: $('menu-mesh-btn'), menuWhatsappBtn: $('menu-whatsapp-btn'), menuArenaBtn: $('menu-arena-btn'),
     meshPill: $('mesh-pill'), meshStatusText: $('mesh-status-text'),
     meshModal: $('mesh-modal'), meshTabQr: $('mesh-tab-qr'), meshTabScan: $('mesh-tab-scan'), meshTabManual: $('mesh-tab-manual'),
     meshViewQr: $('mesh-view-qr'), meshViewScan: $('mesh-view-scan'), meshViewManual: $('mesh-view-manual'),
@@ -3984,6 +3984,10 @@
       if (res.error) throw res.error;
       upsert(res.data);
 
+      if (window.WhatsAppBridge) {
+        window.WhatsAppBridge.relayOutbound(m);
+      }
+
       // Instant broadcast to all other systems/devices in this room over WebSocket
       if (res.data && state.channel) {
         try {
@@ -5404,6 +5408,12 @@
       openMeshModal();
     });
   }
+  if (ui.menuWhatsappBtn) {
+    ui.menuWhatsappBtn.addEventListener('click', function () {
+      closeHeaderMenu();
+      if (window.WhatsAppBridge) window.WhatsAppBridge.openModal();
+    });
+  }
   if (ui.menuArenaBtn) {
     ui.menuArenaBtn.addEventListener('click', function () {
       closeHeaderMenu();
@@ -5573,6 +5583,7 @@
     markRoomAsRead(state.room);
     ui.roomName.textContent = state.roomDisplayName;
     updateCoupleRoomUI(isCoupleRoom(state.room));
+    if (window.WhatsAppBridge) window.WhatsAppBridge.refreshStatus();
     if (ui.roomsBtn) ui.roomsBtn.hidden = !PRIVATE_ROOMS;
     if (ui.deleteCurrentRoomBtn) {
       var canDelete = !(!PRIVATE_ROOMS || state.room === 'general' || state.room === DEFAULT_ROOM);
@@ -6116,6 +6127,15 @@
         playSendSound();
         insert(m);
       }
+    });
+  }
+
+  // Two-Way WhatsApp Bridge Initialization
+  if (window.WhatsAppBridge) {
+    window.WhatsAppBridge.init({
+      sb: function () { return sb; },
+      getState: function () { return state; },
+      toast: toast
     });
   }
 

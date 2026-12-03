@@ -13,6 +13,7 @@ var STATIC_ASSETS = [
   './capsules.js',
   './namedrop.js',
   './couple.js',
+  './whatsapp.js',
   './config.js',
   './manifest.json',
   './qr.min.js',

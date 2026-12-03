@@ -5543,3 +5543,38 @@ mark.search-highlight {
   color: #ff2d55;
   padding: 8px 14px 4px;
 }
+
+/* WhatsApp 2-Way Bridge */
+.menu-badge-pill.live {
+  background: rgba(37, 211, 102, 0.16);
+  color: #159c47;
+}
+.wa-info-box {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(120, 120, 128, 0.1);
+  font-size: 13px;
+  line-height: 1.45;
+  text-align: left;
+  margin-bottom: 10px;
+}
+.wa-status-pill {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.wa-status-pill.active {
+  background: rgba(37, 211, 102, 0.16);
+  color: #159c47;
+}
+.wa-status-pill.paused {
+  background: rgba(255, 149, 0, 0.16);
+  color: #c97200;
+}
+.wa-btn-green {
+  background: #25d366 !important;
+  color: #ffffff !important;
+}
