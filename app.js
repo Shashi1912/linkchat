@@ -6009,41 +6009,48 @@
       state.name = saved;
       state.room = savedRoom || DEFAULT_ROOM;
       state.roomDisplayName = savedRoomName || DEFAULT_ROOM_NAME;
-      showChat();
+      if (ui.roomName) ui.roomName.textContent = state.roomDisplayName;
+      show('chat');
       toast('Operating in 100% Offline Mesh Mode ⚡');
       return;
     }
 
-    var got = await sb.auth.getSession();
-    var session = got.data && got.data.session;
-    if (session) {
-      syncRealtimeAuth(session);
-    }
+    try {
+      var got = await sb.auth.getSession();
+      var session = got.data && got.data.session;
+      if (session) {
+        syncRealtimeAuth(session);
+      }
 
-    if (session && saved) {
-      state.user = session.user;
-      state.name = saved;
+      if (session && saved) {
+        state.user = session.user;
+        state.name = saved;
 
-      var params = new URLSearchParams(window.location.search);
-      var urlRoom = params.get('room');
+        var params = new URLSearchParams(window.location.search);
+        var urlRoom = params.get('room');
 
-      if (urlRoom) {
-        await tryAutoJoinFromUrl();
-      } else if (savedRoom) {
-        if (savedRoomKey) {
-          try {
-            await joinPrivateRoom(savedRoom, savedRoomKey);
-          } catch (e) {
+        if (urlRoom) {
+          await tryAutoJoinFromUrl();
+        } else if (savedRoom) {
+          if (savedRoomKey) {
+            try {
+              await joinPrivateRoom(savedRoom, savedRoomKey);
+            } catch (e) {
+              showRoomPicker();
+            }
+          } else {
             showRoomPicker();
           }
         } else {
           showRoomPicker();
         }
       } else {
-        showRoomPicker();
+        showJoin(saved);
       }
-    } else {
+    } catch (err) {
+      console.error('Boot error:', err);
       showJoin(saved);
+      if (ui.joinError) ui.joinError.textContent = friendlyError(err);
     }
   }
 
